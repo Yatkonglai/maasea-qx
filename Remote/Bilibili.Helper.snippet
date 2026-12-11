@@ -1,0 +1,25 @@
+# Maasea Bilibili Helper -> Quantumult X Rewrite Snippet
+# Upstream: https://github.com/Maasea/sgmodule (commit 65075cd)
+# Remote Quantumult X rewrite snippet (scripts hosted at https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/)
+# NOTE: grpc.biliapi.net uses gRPC over HTTP/2. Quantumult X lacks Surge's MITM-over-HTTP/2 engine,
+# so app.bilibili.com (HTTP/1.1) + PCDN filter work reliably, while grpc.biliapi.net depends on client fallback.
+# Optional params: bilibili.header.qx.js#isp=cm&network=CAIQBBoGbW9iaWxl
+
+hostname = grpc.biliapi.net, app.bilibili.com
+
+# Header Rewrite -> script-request-header (disable P2P)
+^https:\/\/app\.bilibili\.com\/x\/v2\/(splash|search\?|feed\/index) url script-request-header https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.header.qx.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.show\.v1 url script-request-header https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.header.qx.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(view|viewunite)\.v1\.View\/(View|ViewProgress)$ url script-request-header https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.header.qx.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.playurl\.v1\.PlayURL\/PlayView url script-request-header https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.header.qx.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.polymer\.app\.search\.v1\.Search\/SearchAll$ url script-request-header https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.header.qx.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.pgc\.gateway\.player\.v2\.PlayURL\/PlayView url script-request-header https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.header.qx.js
+
+# Response Scripts
+^https:\/\/app\.bilibili\.com\/x\/v2\/(splash|search\?|feed\/index) url script-response-body https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.helper.v2.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.community\.service\.dm\.v1\.DM\/DmView url script-response-body https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.helper.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus url script-response-body https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.helper.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(view|viewunite)\.v1\.View\/(View|ViewProgress)$ url script-response-body https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.helper.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.main\.community\.reply\.v1\.Reply\/MainList url script-response-body https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.helper.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.polymer\.app\.search\.v1\.Search\/SearchAll$ url script-response-body https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.helper.js
+^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$ url script-response-body https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/bilibili.helper.js

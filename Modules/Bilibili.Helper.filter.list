@@ -1,0 +1,2 @@
+# Maasea Bilibili Helper -> Quantumult X Filter List
+host-wildcard, *pcdn*.biliapi.net, reject

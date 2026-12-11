@@ -1,0 +1,13 @@
+# Maasea YouTube (Music) Enhance -> Quantumult X Rewrite Snippet
+# Upstream: https://github.com/Maasea/sgmodule (commit 65075cd)
+# Remote Quantumult X rewrite snippet (scripts hosted at https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/)
+# Optional params via #fragment (defaults match Surge):
+#   youtube.response.qx.js#captionLang=off&blockUpload=true&blockImmersive=true&blockShorts=false&debug=false
+#   youtube.request.qx.js#captionLang=off&debug=false
+# Requires Quantumult X >= 1.4.0 (build 782) & iOS 14+ (binary bodyBytes in script-analyze-echo-response).
+
+hostname = *.googlevideo.com, youtubei.googleapis.com
+
+^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$ url script-response-body https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/youtube.response.qx.js
+^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.* url script-analyze-echo-response https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/youtube.request.qx.js
+^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event url script-request-header https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/youtube.request.qx.js

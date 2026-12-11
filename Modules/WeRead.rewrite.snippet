@@ -1,0 +1,7 @@
+# Maasea 微信阅读精简 -> Quantumult X Rewrite Snippet
+# Upstream: https://github.com/Maasea/sgmodule (commit 65075cd)
+# Copy Scripts/weread.js to Quantumult X/Scripts.
+
+hostname = i.weread.qq.com
+
+^https:\/\/i\.weread\.qq\.com\/(book\/(reading[sS]tat|chapterReview)|user\/profile|groups\/readerEntrance|review\/list|mobileSync) url script-response-body weread.js

@@ -1,0 +1,12 @@
+# Maasea SRSS (X -> RSS) -> Quantumult X Rewrite Snippet
+# Upstream: https://github.com/Maasea/sgmodule (commit 65075cd)
+# Remote Quantumult X rewrite snippet (scripts hosted at https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/)
+# Also add `address = /s.rss/127.0.0.1` under [dns] so http://s.rss/x/... resolves locally.
+# Usage:
+#   1. Login to x.com in browser to capture credentials
+#   2. Subscribe http://s.rss/x/user/@elonmusk or http://s.rss/x/list/<listName>
+
+hostname = api.x.com
+
+^https?:\/\/api\.x\.com\/1\.1\/account\/settings\.json url script-request-header https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/srss.qx.js
+^http:\/\/s\.rss\/x\/.* url script-echo-response https://raw.githubusercontent.com/Yatkonglai/maasea-qx/main/Scripts/srss.qx.js
